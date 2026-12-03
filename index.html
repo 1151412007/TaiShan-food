@@ -1,0 +1,2708 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="kiln">
+  <title>泰山美食指南：五大區域 25 家必吃店家全攻略</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln Style Tokens */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --tertiary-tint: #f3e4e1;
+      --secondary-tint: #e3eae1;
+      --ochre-tint: #efe8da;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-5: #6b5b4d;
+      --data-context: #c7bfb0;
+
+      /* Fonts -- Traditional Chinese families first */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-cinnabar: 1px solid var(--tertiary);
+      --rule-moss: 1px solid var(--secondary);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared Foundation Tokens */
+      --positive: #3b5e38;
+      --warning: #9a6518;
+      --focus: #9e3b2b;
+
+      /* Type scale (Dashboard / Data Explorer) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.375rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-2xl);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead / Title Block */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--rule-sumi);
+    }
+    .masthead-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs);
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      line-height: 1.45;
+      margin: var(--space-sm) 0 0;
+      max-width: 65ch;
+    }
+    .masthead-desc {
+      margin: var(--space-sm) 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: var(--body-size);
+    }
+
+    /* Vertical cinnabar catalog stamp (hanko mark) -- one per page */
+    .seal-stamp {
+      border: var(--rule-cinnabar);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.2em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      background-color: var(--background);
+      user-select: none;
+      align-self: start;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+    .section-block:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      margin: 0 0 var(--space-xs);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-note {
+      margin: var(--space-xs) 0 0;
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+      max-width: 65ch;
+    }
+
+    /* KPI Strip (Washi Cards with 2px sumi left spine) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .washi-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .washi-card.is-cinnabar {
+      border-left-color: var(--tertiary);
+    }
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .washi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+    .washi-note {
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--secondary);
+    }
+
+    /* Interactive Spatial Schematic & Zone Spotlight */
+    .explorer-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .schematic-panel {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .schematic-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .schematic-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .schematic-svg-wrap {
+      width: 100%;
+      min-height: 380px;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .schematic-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      min-height: 360px;
+      display: block;
+    }
+    .zone-node {
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .zone-node:hover .node-box,
+    .zone-node:focus-visible .node-box {
+      stroke: var(--tertiary);
+      stroke-width: 2;
+    }
+    .zone-node.is-active .node-box {
+      fill: var(--primary);
+      stroke: var(--primary);
+    }
+    .zone-node.is-active .node-title,
+    .zone-node.is-active .node-sub {
+      fill: var(--on-primary);
+    }
+    .zone-node.is-active .node-badge-bg {
+      fill: var(--tertiary);
+    }
+
+    .spotlight-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .spotlight-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .mono-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background-color: var(--background);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .mono-tag.is-award {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background-color: var(--tertiary-tint);
+    }
+    .mono-tag.is-warn {
+      border-color: var(--warning);
+      color: var(--warning);
+      background-color: var(--ochre-tint);
+    }
+    .mono-tag.is-open {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background-color: var(--secondary-tint);
+    }
+    .spotlight-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .spotlight-list-btn {
+      width: 100%;
+      text-align: left;
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .spotlight-list-btn:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .spotlight-shop-name {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .spotlight-shop-addr {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: var(--rule-sumi);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--rule-sumi);
+    }
+    .btn-secondary:hover {
+      background-color: var(--surface-container-high);
+    }
+    .btn-cinnabar {
+      background-color: var(--tertiary);
+      color: var(--on-error);
+      border-color: var(--tertiary);
+    }
+    .btn-cinnabar:hover {
+      background-color: var(--error);
+      border-color: var(--error);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn.is-selected {
+      background-color: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Filter Bar */
+    .filter-shell {
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .zone-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .zone-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .zone-tab:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .zone-tab.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .zone-tab-count {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    .filter-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+    }
+    .field-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    select.field-control {
+      padding-right: var(--space-xl);
+    }
+    .field-control:focus {
+      border-color: var(--tertiary);
+    }
+
+    .results-status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+    .results-count {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .results-count strong {
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+    }
+    .view-switch-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Inline Dish & Shop Inspector */
+    .shop-inspector {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--tertiary);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .shop-inspector[hidden] {
+      display: none;
+    }
+    .inspector-visual {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .inspector-body {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+    }
+    .inspector-nearby {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    /* Shop Visual Card Grid */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .shop-card {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-top: var(--rule-linen);
+      border-right: var(--rule-linen);
+      border-bottom: var(--rule-linen);
+      border-radius: var(--rounded);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .shop-card:hover {
+      background-color: var(--surface-container);
+    }
+    .shop-card.is-inspected {
+      border-left-color: var(--tertiary);
+      background-color: var(--surface-container);
+    }
+    .shop-visual-frame {
+      padding-top: 2.5rem !important;
+      position: relative;
+      background-color: var(--background);
+      border-bottom: var(--rule-linen);
+      padding: var(--space-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .shop-visual-frame svg {
+      width: 100%;
+      max-width: 260px;
+      height: auto;
+      aspect-ratio: 240 / 150;
+      display: block;
+    }
+    .front-slot { width: 100%; min-width: 0; text-align: center; }
+    .front-slot svg { margin: 0 auto; max-width: 100%; }
+    .front-slot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+    .front-credit { display: block; font-size: 0.6875rem; line-height: 1.4; color: var(--on-surface-variant); overflow-wrap: anywhere; }
+    .front-credit a { color: inherit; }
+    .front-note {
+      display: block;
+      text-align: right;
+      font-size: 0.6875rem;
+      color: var(--on-surface-variant);
+    }
+    .shop-num-badge {
+      z-index: 1;
+      position: absolute;
+      top: var(--space-sm);
+      left: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      padding: 2px var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .shop-award-badge {
+      z-index: 1;
+      position: absolute;
+      top: var(--space-sm);
+      right: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--tertiary);
+      background-color: var(--tertiary-tint);
+      border: var(--rule-cinnabar);
+      padding: 2px var(--space-xs);
+      border-radius: var(--rounded);
+    }
+    .shop-card-content {
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      flex: 1;
+    }
+    .shop-zone-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .shop-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .shop-address {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .shop-desc {
+      margin: 0;
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      line-height: 1.6;
+    }
+    .shop-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .shop-card-footer {
+      padding: var(--space-sm) var(--space-lg) var(--space-md);
+      border-top: var(--rule-linen);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Table View (Kiln Table) */
+    .table-wrap {
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background-color: var(--background);
+    }
+    table.kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.08em;
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--rule-sumi);
+      background-color: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    .kiln-table td {
+      padding: var(--space-md) var(--space-sm);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+    }
+    .kiln-table tbody tr:hover {
+      background-color: var(--surface-container-low);
+    }
+    .sort-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      font: inherit;
+      color: inherit;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 32px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: start;
+    }
+
+    /* Itinerary & Practical Guide */
+    .planner-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .itinerary-panel, .tips-panel {
+      background-color: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .itinerary-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .itinerary-item {
+      background-color: var(--background);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .itinerary-item.is-visited {
+      background-color: var(--secondary-tint);
+      border-color: var(--secondary);
+    }
+    .itinerary-item.is-visited .itinerary-name {
+      text-decoration: line-through;
+      color: var(--on-surface-variant);
+    }
+    .itinerary-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .icon-btn {
+      min-width: 36px;
+      min-height: 36px;
+      padding: var(--space-xs);
+      background-color: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--on-surface);
+    }
+    .icon-btn:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+    .itinerary-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+    .inline-msg {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      font-weight: 500;
+      min-height: 1.25em;
+    }
+
+    .tips-block {
+      display: grid;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .tips-block:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .tips-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .source-footer {
+      padding-top: var(--space-md);
+      border-top: var(--rule-sumi);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .explorer-split,
+      .planner-grid,
+      .shop-inspector {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .itinerary-item {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <p class="masthead-kicker">TAISHAN CULINARY ATLAS · 05 ZONES · 25 SHOPS</p>
+        <h1 class="display-title">泰山美食指南：五大區域 25 家必吃店家全攻略</h1>
+        <p class="subhead-moss">以全興路「泰山公有市場」為地理核心，串聯在地傳統點心、排隊名店與聚餐合菜的探索地圖</p>
+        <p class="masthead-desc">
+          本指南收錄五大美食區域、每區精選 5 家代表店家，共 25 家必吃美食。您可透過空間方位圖切換區域、依料理類別與造訪日避雷條件篩選，並將心儀店家納入個人順遊行程。
+        </p>
+      </div>
+      <div class="seal-stamp" aria-label="泰山食錄印記">泰山食錄</div>
+    </header>
+
+    <!-- KPI Summary Strip -->
+    <section aria-label="指南重點摘要">
+      <div class="kpi-grid">
+        <div class="washi-card">
+          <span class="washi-label">CURATED SHOPS · 收錄店家</span>
+          <span class="washi-value">25 家</span>
+          <span class="washi-note">五大區域各精選 5 家代表美食</span>
+        </div>
+        <div class="washi-card">
+          <span class="washi-label">GEOGRAPHIC CORE · 核心地標</span>
+          <span class="washi-value">公有市場</span>
+          <span class="washi-note">全興路 212 號 1 樓（週一公休）</span>
+        </div>
+        <div class="washi-card is-cinnabar">
+          <span class="washi-label">TOP VOTED · 網路票選</span>
+          <span class="washi-value">前三名店</span>
+          <span class="washi-note">石頭玉米・阿姿豆花・李記胡椒餅</span>
+        </div>
+        <div class="washi-card">
+          <span class="washi-label">MY ITINERARY · 我的行程</span>
+          <span class="washi-value" id="kpi-itinerary-count">0 家</span>
+          <span class="washi-note" id="kpi-itinerary-note">尚未加入店家，點選下方按鈕收藏</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Spatial Schematic & Zone Spotlight -->
+    <section class="section-block" aria-labelledby="map-section-title">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">01 · SPATIAL SCHEMATIC &amp; ZONE EXPLORER</p>
+          <h2 class="section-title" id="map-section-title">五大美食區域空間方位圖</h2>
+          <p class="section-note">點選方位圖中的任一區域節點，即可同步瀏覽該區特色與 5 家精選店家，並連動篩選下方圖鑑。</p>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="selectZone('all')">
+          <i data-lucide="compass" width="16" height="16"></i>
+          顯示全部五大區域
+        </button>
+      </div>
+
+      <div class="explorer-split">
+        <div class="schematic-panel">
+          <div class="schematic-toolbar">
+            <span class="schematic-caption">示意方位圖（依指南相對方位繪製：北泰林・西十八甲・南明志／貴和）</span>
+            <span class="mono-tag">機捷泰山站 1 號出口 → YouBike 約 5 分鐘</span>
+          </div>
+          <div class="schematic-svg-wrap">
+            <svg viewBox="0 0 620 420" role="img" aria-label="泰山五大美食區域互動方位示意圖">
+              <!-- Subtle paper grid lines -->
+              <g stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="3 4" opacity="0.75">
+                <line x1="310" y1="16" x2="310" y2="404"></line>
+                <line x1="20" y1="210" x2="600" y2="210"></line>
+                <circle cx="310" cy="210" r="115" fill="none"></circle>
+                <circle cx="310" cy="210" r="185" fill="none"></circle>
+              </g>
+
+              <!-- Compass labels -->
+              <text x="310" y="24" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">N · 市場北側（泰林路／美寧街）</text>
+              <text x="310" y="408" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">S · 市場南側（明志二三段／新北大道）</text>
+              <text x="26" y="202" text-anchor="start" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">W · 市場西側</text>
+              <text x="594" y="202" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">E · 商圈／機捷接駁</text>
+
+              <!-- Radial connection lines from Market Core -->
+              <g stroke="var(--outline)" stroke-width="1.5" stroke-dasharray="5 4">
+                <line x1="310" y1="175" x2="310" y2="108"></line>
+                <line x1="230" y1="210" x2="176" y2="210"></line>
+                <line x1="390" y1="210" x2="430" y2="210"></line>
+                <line x1="310" y1="245" x2="310" y2="312"></line>
+              </g>
+
+              <!-- Transit & Landmark annotations (grounded in source) -->
+              <g>
+                <rect x="444" y="54" width="154" height="44" rx="2" fill="var(--ochre-tint)" stroke="var(--data-4)" stroke-width="1"></rect>
+                <text x="521" y="72" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">機場捷運泰山站 1號出口</text>
+                <text x="521" y="88" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">YouBike 約 5 分鐘抵明志商圈</text>
+                <line x1="521" y1="98" x2="508" y2="165" stroke="var(--data-4)" stroke-width="1" stroke-dasharray="2 3"></line>
+
+                <rect x="26" y="320" width="142" height="36" rx="2" fill="var(--surface-container)" stroke="var(--outline-variant)" stroke-width="1"></rect>
+                <text x="97" y="336" text-anchor="middle" font-size="11" font-weight="600" fill="var(--on-surface)">頂泰山巖古蹟・明志科大</text>
+                <text x="97" y="349" text-anchor="middle" font-size="10" fill="var(--on-surface-variant)">捷運泰山貴和站周邊</text>
+                <line x1="168" y1="338" x2="215" y2="338" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="2 3"></line>
+              </g>
+
+              <!-- Zone 4: North -->
+              <g class="zone-node" id="map-node-z4" tabindex="0" role="button" aria-label="區域四：泰林路與美寧街福泰街周邊" onclick="selectZone('z4')" onkeydown="handleMapNodeKey(event, 'z4')">
+                <rect class="node-box" x="195" y="42" width="230" height="66" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <rect class="node-badge-bg" x="203" y="50" width="54" height="18" rx="2" fill="var(--secondary)"></rect>
+                <text x="230" y="63" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary)">ZONE 04</text>
+                <text class="node-title" x="266" y="64" font-size="13" font-weight="600" fill="var(--on-surface)">泰林路・美寧／福泰街</text>
+                <text class="node-sub" x="205" y="84" font-size="11" fill="var(--on-surface-variant)">舊街商圈與福泰市場（5 家）</text>
+                <text class="node-sub" x="205" y="99" font-size="10" fill="var(--tertiary)">含票選第3名・20年胡椒餅</text>
+              </g>
+
+              <!-- Zone 3: West -->
+              <g class="zone-node" id="map-node-z3" tabindex="0" role="button" aria-label="區域三：十八甲重劃區" onclick="selectZone('z3')" onkeydown="handleMapNodeKey(event, 'z3')">
+                <rect class="node-box" x="18" y="168" width="158" height="84" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <rect class="node-badge-bg" x="26" y="176" width="54" height="18" rx="2" fill="var(--secondary)"></rect>
+                <text x="53" y="189" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary)">ZONE 03</text>
+                <text class="node-title" x="26" y="211" font-size="13" font-weight="600" fill="var(--on-surface)">十八甲重劃區</text>
+                <text class="node-sub" x="26" y="227" font-size="11" fill="var(--on-surface-variant)">仁愛・仁德・同義街</text>
+                <text class="node-sub" x="26" y="242" font-size="10" fill="var(--on-surface-variant)">同興公園・早午餐與鍋物</text>
+              </g>
+
+              <!-- Zone 1: Core -->
+              <g class="zone-node" id="map-node-z1" tabindex="0" role="button" aria-label="區域一：泰山公有市場內部核心區" onclick="selectZone('z1')" onkeydown="handleMapNodeKey(event, 'z1')">
+                <rect class="node-box" x="225" y="164" width="170" height="92" rx="2" fill="var(--surface-container-low)" stroke="var(--tertiary)" stroke-width="2"></rect>
+                <rect class="node-badge-bg" x="235" y="172" width="68" height="18" rx="2" fill="var(--tertiary)"></rect>
+                <text x="269" y="185" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary)">CORE · Z1</text>
+                <text class="node-title" x="235" y="208" font-size="14" font-weight="700" fill="var(--on-surface)">泰山公有市場</text>
+                <text class="node-sub" x="235" y="225" font-size="11" fill="var(--on-surface-variant)">全興路 212 號 1 樓</text>
+                <text class="node-sub" x="235" y="242" font-size="10" fill="var(--tertiary)">每週一公休・票選第2名</text>
+              </g>
+
+              <!-- Zone 2: East / Mingzhi Sec 1 -->
+              <g class="zone-node" id="map-node-z2" tabindex="0" role="button" aria-label="區域二：明志路一段商圈" onclick="selectZone('z2')" onkeydown="handleMapNodeKey(event, 'z2')">
+                <rect class="node-box" x="430" y="165" width="174" height="90" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <rect class="node-badge-bg" x="438" y="173" width="54" height="18" rx="2" fill="var(--secondary)"></rect>
+                <text x="465" y="186" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary)">ZONE 02</text>
+                <text class="node-title" x="438" y="208" font-size="13" font-weight="600" fill="var(--on-surface)">明志路一段商圈</text>
+                <text class="node-sub" x="438" y="224" font-size="11" fill="var(--on-surface-variant)">區公所・泰山高中段</text>
+                <text class="node-sub" x="438" y="241" font-size="10" fill="var(--tertiary)">含票選第1名・排隊密度最高</text>
+              </g>
+
+              <!-- Zone 5: South -->
+              <g class="zone-node" id="map-node-z5" tabindex="0" role="button" aria-label="區域五：明志路二段、三段與新北大道" onclick="selectZone('z5')" onkeydown="handleMapNodeKey(event, 'z5')">
+                <rect class="node-box" x="195" y="312" width="230" height="72" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5"></rect>
+                <rect class="node-badge-bg" x="203" y="320" width="54" height="18" rx="2" fill="var(--secondary)"></rect>
+                <text x="230" y="333" text-anchor="middle" font-family="var(--font-label)" font-size="10" fill="var(--on-primary)">ZONE 05</text>
+                <text class="node-title" x="266" y="334" font-size="13" font-weight="600" fill="var(--on-surface)">明志二三段・新北大道</text>
+                <text class="node-sub" x="205" y="354" font-size="11" fill="var(--on-surface-variant)">南泰山／貴和與明志科大（5 家）</text>
+                <text class="node-sub" x="205" y="370" font-size="10" fill="var(--on-surface-variant)">古蹟隱藏版米糕・學生美食・飯店百匯</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <aside class="spotlight-panel" id="zone-spotlight-panel" aria-live="polite">
+          <!-- Populated dynamically by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- Directory Filter & Visual Catalog -->
+    <section class="section-block" aria-labelledby="catalog-section-title">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">02 · INTERACTIVE CULINARY DIRECTORY</p>
+          <h2 class="section-title" id="catalog-section-title">25 家必吃店家分類瀏覽與圖鑑探索</h2>
+          <p class="section-note">結合每家店家的招牌餐點插畫視覺與在地評析，可依造訪星期檢視公休提醒，或切換為索引表單快速比對。</p>
+        </div>
+      </div>
+
+      <div class="filter-shell">
+        <div class="zone-tabs" id="zone-tabs" role="tablist" aria-label="五大美食區域快速切換">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="filter-controls">
+          <div class="field-group">
+            <label class="field-label" for="filter-category">料理類型</label>
+            <select class="field-control" id="filter-category" onchange="applyFilters()">
+              <option value="all">全部料理類型</option>
+              <option value="snack_noodle">傳統小吃・米糕・麵食</option>
+              <option value="sweet_pastry">甜品冰品・古早味點心</option>
+              <option value="dining_bistro">鍋物合菜・早午餐・餐廳</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="filter-tag">特色標籤</label>
+            <select class="field-control" id="filter-tag" onchange="applyFilters()">
+              <option value="all">全部特色店家</option>
+              <option value="top3">網路票選前三名</option>
+              <option value="legacy20">開業 20 年以上老店</option>
+              <option value="queue">在地排隊名店</option>
+              <option value="value">高 CP 值・銅板／學生首選</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="filter-day">造訪星期（公休避雷檢查）</label>
+            <select class="field-control" id="filter-day" onchange="applyFilters()">
+              <option value="any">不限造訪日期</option>
+              <option value="mon">週一（檢查公休店家）</option>
+              <option value="tue">週二</option>
+              <option value="wed">週三（筒仔米糕營業日）</option>
+              <option value="thu">週四</option>
+              <option value="fri">週五</option>
+              <option value="sat">週六（筒仔米糕營業日）</option>
+              <option value="sun">週日（檢查麵線／米糕）</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="filter-search">關鍵字搜尋</label>
+            <input class="field-control" type="search" id="filter-search" placeholder="店名、路名、招牌菜（如：豆花、麵線）" oninput="applyFilters()">
+          </div>
+        </div>
+
+        <div class="results-status-bar">
+          <div class="results-count" id="results-count-text">目前顯示 <strong>25</strong> / 25 家店家</div>
+          <div class="view-switch-group">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="resetFilters()">重設條件</button>
+            <button type="button" class="btn btn-secondary btn-sm is-selected" id="view-btn-grid" onclick="setViewMode('grid')">
+              <i data-lucide="layout-grid" width="15" height="15"></i>
+              圖文圖鑑
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="view-btn-table" onclick="setViewMode('table')">
+              <i data-lucide="table-2" width="15" height="15"></i>
+              目錄索引表
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline Selected Shop Spotlight -->
+      <div class="shop-inspector" id="shop-inspector" hidden aria-live="polite">
+        <!-- Populated by JS when user inspects a shop -->
+      </div>
+
+      <!-- Main Cards or Table Output -->
+      <div id="directory-output"></div>
+    </section>
+
+    <!-- Itinerary Planner & Practical Travel Advice -->
+    <section class="section-block" aria-labelledby="planner-section-title">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">03 · ITINERARY PLANNER &amp; FIELD NOTES</p>
+          <h2 class="section-title" id="planner-section-title">泰山美食行程規劃與實用避雷指南</h2>
+          <p class="section-note">可一鍵載入指南建議路線，或自訂您的專屬美食名單、勾選已品嚐打卡，並匯出純文字行程備忘。</p>
+        </div>
+      </div>
+
+      <div class="planner-grid">
+        <div class="itinerary-panel">
+          <div>
+            <span class="washi-label">RECOMMENDED ROUTES · 推薦路線快速載入</span>
+            <div class="preset-row" style="margin-top: var(--space-xs);">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadPresetRoute('fullday')">載入：官方一日遊全攻略（8 家）</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadPresetRoute('market_mingzhi')">載入：市場與明志精華（5 家）</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="loadPresetRoute('shibajia_old')">載入：十八甲與舊街暖胃（4 家）</button>
+            </div>
+          </div>
+
+          <div id="itinerary-container">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="itinerary-footer">
+            <span class="inline-msg" id="planner-feedback"></span>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-export-itinerary" onclick="exportItinerary()">
+                <i data-lucide="download" width="15" height="15"></i>
+                匯出行程清單 (.txt)
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="btn-clear-itinerary" onclick="clearItinerary(this)">
+                清空行程
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tips-panel" aria-label="旅遊路線與避雷提醒">
+          <div class="tips-block">
+            <span class="washi-label">ROUTE SUGGESTION · 半日遊／一日遊動線</span>
+            <ul class="tips-list">
+              <li><strong>上午：</strong>造訪頂泰山巖古蹟，品嚐牌樓對面「筒仔米糕滷肉飯貢丸湯」，隨後前往「泰山公有市場」享用「阿姿豆花」。</li>
+              <li><strong>中午與下午：</strong>沿明志路一段掃蕩排隊名店（全興綜合麵線、石頭玉米、泰山紅豆餅），並至同興公園周邊享受下午茶。</li>
+              <li><strong>傍晚與晚上：</strong>至美寧街「真好麥中華料理」享用炭燒酸菜白肉鍋與蔥油餅，或外帶「屋哇炸蛋蔥油餅」與「欲罷不能鹹水雞」作為宵夜。</li>
+            </ul>
+          </div>
+
+          <div class="tips-block">
+            <span class="washi-label">SCHEDULE ALERTS · 公休日與交通避雷提醒</span>
+            <ul class="tips-list">
+              <li><strong>公休日注意：</strong>泰山公有市場<strong>每週一公休</strong>；全興蚵仔大腸麵線<strong>週日、週一公休</strong>；頂泰山巖對面筒仔米糕每週僅營業<strong>三、六、日（週休四日）</strong>。</li>
+              <li><strong>交通接駁：</strong>可搭乘機場捷運至「泰山站」1 號出口，租借 YouBike 騎行約 5 分鐘即可抵達明志路商圈。</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>資料來源：《泰山美食指南：五大區域 25 家必吃店家全攻略》（taishan_food_guide_25）</span>
+      <span>地圖說明：空間方位圖為依指南相對方位繪製之示意導覽圖，實際路線請配合現場路牌。</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // 1. DATA MODEL (Strictly grounded in taishan_food_guide_25.pdf)
+    // =========================================================================
+    const ZONES = [
+      {
+        id: `z1`,
+        code: `ZONE 01`,
+        shortName: `泰山公有市場核心`,
+        fullName: `一、泰山公有市場內部核心區（全興路212號1樓）`,
+        direction: `地理核心（全興路）`,
+        summary: `公有市場1樓為泰山室內美食重鎮（每週一公休），環境乾淨寬敞，匯集傳統台式早午餐、古早味甜品與異國小吃。`,
+        closedNote: `公有市場每週一公休`,
+        accentVar: `--tertiary`
+      },
+      {
+        id: `z2`,
+        code: `ZONE 02`,
+        shortName: `明志路一段商圈`,
+        fullName: `二、明志路一段商圈（市場周邊與泰山高中段）`,
+        direction: `緊鄰市場與區公所`,
+        summary: `緊鄰公有市場與區公所的明志路一段，是泰山排隊名店密度最高的核心商圈，包含網路票選第一名玉米與超強麵線。`,
+        closedNote: `全興麵線週日、週一公休`,
+        accentVar: `--secondary`
+      },
+      {
+        id: `z3`,
+        code: `ZONE 03`,
+        shortName: `十八甲重劃區`,
+        fullName: `三、十八甲重劃區（仁愛路、仁德路與同義街）`,
+        direction: `公有市場西側`,
+        summary: `位於市場西側的新興重劃區，街廓整齊宜人，匯集健身族鹹水雞、平價石頭火鍋、精緻義式燉飯與極致早午餐。`,
+        closedNote: `同興公園周邊・午後亦有用餐選擇`,
+        accentVar: `--secondary`
+      },
+      {
+        id: `z4`,
+        code: `ZONE 04`,
+        shortName: `泰林路與美寧／福泰街`,
+        fullName: `四、泰林路與美寧街／福泰街周邊（舊街商圈與福泰市場）`,
+        direction: `公有市場北側`,
+        summary: `位於公有市場北側，交會泰林路與美寧街，涵蓋20年胡椒餅老店、特色牛肉排骨麵與家庭聚餐合菜首選。`,
+        closedNote: `老字號小吃與附停車場聚餐首選`,
+        accentVar: `--secondary`
+      },
+      {
+        id: `z5`,
+        code: `ZONE 05`,
+        shortName: `明志二三段與新北大道`,
+        fullName: `五、明志路二段、三段與新北大道（南泰山／貴和與明志科大）`,
+        direction: `公有市場南側`,
+        summary: `位於公有市場南側，涵蓋古蹟對面隱藏版米糕、明志科大平價學生美食與捷運貴和站周邊高檔料理。`,
+        closedNote: `筒仔米糕僅週三、六、日營業（週休四日）`,
+        accentVar: `--secondary`
+      }
+    ];
+
+    const SHOPS = [
+      // Zone 1
+      {
+        id: 1, zoneId: `z1`, name: `阿姿豆花`, address: `公有市場1樓攤位`,
+        dishTitle: `古早味豆花・燒仙草・紅豆湯`,
+        description: `網路票選第二名！古早味豆花、燒仙草、紅豆湯，糖水清爽消暑，配料大方給滿近半碗。`,
+        category: `sweet_pastry`, categoryLabel: `甜品冰品・點心`,
+        tags: [`top3`, `value`], tagLabels: [`網路票選第 2 名`, `配料給滿半碗`],
+        awardBadge: `票選 NO.2`, closedDays: [`mon`], openDaysOnly: null,
+        scheduleText: `配合公有市場每週一公休`
+      },
+      {
+        id: 2, zoneId: `z1`, name: `闆娘の油飯`, address: `公有市場1樓攤位`,
+        dishTitle: `麻油香古早味油飯`,
+        description: `熱門傳統小吃攤，提供香噴噴的古早味油飯，米粒Q彈麻油香濃。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`queue`], tagLabels: [`市場熱門小吃攤`, `米粒Q彈麻油香`],
+        awardBadge: null, closedDays: [`mon`], openDaysOnly: null,
+        scheduleText: `配合公有市場每週一公休`
+      },
+      {
+        id: 3, zoneId: `z1`, name: `冠芳牛羊肉拉麵`, address: `公有市場1樓攤位`,
+        dishTitle: `現煮牛肉／羊肉拉麵`,
+        description: `現煮牛肉與羊肉拉麵，湯頭濃郁肉質紮實，提供市場內飽足系麵食選擇。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`value`], tagLabels: [`市場飽足系麵食`, `濃郁現煮湯頭`],
+        awardBadge: null, closedDays: [`mon`], openDaysOnly: null,
+        scheduleText: `配合公有市場每週一公休`
+      },
+      {
+        id: 4, zoneId: `z1`, name: `三媽清粥小菜`, address: `公有市場1樓攤位`,
+        dishTitle: `台式清粥與家常小菜`,
+        description: `傳統家常菜色豐富，口味清爽，適合想吃台式傳統小吃與早餐的顧客。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`value`], tagLabels: [`台式傳統早餐`, `清爽家常菜`],
+        awardBadge: null, closedDays: [`mon`], openDaysOnly: null,
+        scheduleText: `配合公有市場每週一公休`
+      },
+      {
+        id: 5, zoneId: `z1`, name: `台越美食 / 越南河粉`, address: `公有市場1樓攤位`,
+        dishTitle: `道地越南河粉`,
+        description: `提供道地越南河粉與異國風味小吃，湯頭鮮美，是市場內的人氣餐點。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`queue`], tagLabels: [`市場人氣異國料理`, `鮮美湯頭`],
+        awardBadge: null, closedDays: [`mon`], openDaysOnly: null,
+        scheduleText: `配合公有市場每週一公休`
+      },
+      // Zone 2
+      {
+        id: 6, zoneId: `z2`, name: `石頭玉米`, address: `明志路一段412號`,
+        dishTitle: `炭烤雙醬珍珠玉米`,
+        description: `網路票選第一名！特選珍珠玉米刷上雙層特製醬汁以木炭烘烤，軟Q鹹甜香氣四溢。`,
+        category: `sweet_pastry`, categoryLabel: `甜品冰品・點心`,
+        tags: [`top3`, `queue`], tagLabels: [`網路票選第 1 名`, `木炭烘烤雙醬`],
+        awardBadge: `票選 NO.1`, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 7, zoneId: `z2`, name: `全興蚵仔大腸麵線`, address: `明志路一段300號`,
+        dishTitle: `鮮蚵・大腸頭・肉羹綜合麵線`,
+        description: `全泰山公認超狂排隊名店！必點綜合麵線，鮮蚵、大腸頭與肉羹料多澎湃，加醋蒜辣更美味。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`queue`], tagLabels: [`超狂排隊名店`, `週日一公休`],
+        awardBadge: `排隊名店`, closedDays: [`sun`, `mon`], openDaysOnly: null,
+        scheduleText: `週日、週一公休`
+      },
+      {
+        id: 8, zoneId: `z2`, name: `泰山紅豆餅`, address: `明志路一段314號`,
+        dishTitle: `15元爆漿紅豆餅・奶油餅`,
+        description: `開業20年無招牌老店！爆漿脆皮紅豆餅與奶油餅均一價15元，餡多滿溢極具高CP值。`,
+        category: `sweet_pastry`, categoryLabel: `甜品冰品・點心`,
+        tags: [`legacy20`, `value`], tagLabels: [`開業20年無招牌`, `均一價15元高CP值`],
+        awardBadge: `20年老店`, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 9, zoneId: `z2`, name: `屋哇炸蛋蔥油餅`, address: `明志路一段395號`,
+        dishTitle: `台式泡菜香腸／雞排炸蛋蔥油餅`,
+        description: `位於泰山高中坡底路口，推薦台式泡菜香腸炸蛋與泡菜雞排炸蛋，回購率100%。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`queue`, `value`], tagLabels: [`泰山高中坡底`, `宵夜外帶推薦`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 10, zoneId: `z2`, name: `烏魯木其創意甜品`, address: `明志路一段369號`,
+        dishTitle: `芒果情人果牛奶雪花冰`,
+        description: `泰山夏日消暑熱門冰店，牛奶雪花冰搭配新鮮芒果與酸甜情人果深受在地人喜愛。`,
+        category: `sweet_pastry`, categoryLabel: `甜品冰品・點心`,
+        tags: [`queue`], tagLabels: [`夏日消暑冰店`, `在地人喜愛`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      // Zone 3
+      {
+        id: 11, zoneId: `z3`, name: `欲罷不能鹹水雞`, address: `明志路仁愛路口(85℃對面)`,
+        dishTitle: `鮮嫩雞胸與豐富蔬菜小菜`,
+        description: `天天大排長龍！雞胸肉鮮嫩多汁，小菜選擇極豐富（百頁、豆皮、四季豆等），健身首選。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`queue`, `value`], tagLabels: [`健身族首選`, `天天排長龍`],
+        awardBadge: `排隊名店`, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 12, zoneId: `z3`, name: `ㄚ肚石頭火鍋`, address: `仁愛路68號(同興公園旁)`,
+        dishTitle: `平價爆香石頭火鍋`,
+        description: `平價美味石頭火鍋，湯頭爆香濃郁，菜盤彈性高可更換，附爆米花與冰淇淋吃到飽。`,
+        category: `dining_bistro`, categoryLabel: `鍋物・早午餐・餐廳`,
+        tags: [`value`], tagLabels: [`同興公園旁`, `爆米花冰淇淋吃到飽`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 13, zoneId: `z3`, name: `幸福這裡 Happiness Here`, address: `仁愛路100巷24號`,
+        dishTitle: `培根德式香腸雙拼早午餐`,
+        description: `十八甲熱門早午餐，推薦培根德式香腸雙拼，下午時段依然享受得到澎湃拼盤。`,
+        category: `dining_bistro`, categoryLabel: `鍋物・早午餐・餐廳`,
+        tags: [`queue`], tagLabels: [`十八甲熱門早午餐`, `下午仍供應拼盤`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日（下午時段可享拼盤）`
+      },
+      {
+        id: 14, zoneId: `z3`, name: `生活小事餐酒館`, address: `同義街29號`,
+        dishTitle: `干貝鮮蝦燉飯・菲力牛肉細麵`,
+        description: `歐洲質感義式餐廳，道地保留米芯口感，推薦干貝鮮蝦燉飯與菲力牛肉細麵。`,
+        category: `dining_bistro`, categoryLabel: `鍋物・早午餐・餐廳`,
+        tags: [], tagLabels: [`質感義式餐廳`, `道地米芯燉飯`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 15, zoneId: `z3`, name: `麵屋十八甲`, address: `仁德路135號`,
+        dishTitle: `雙叉燒溏心蛋拉麵`,
+        description: `平價高品質拉麵，濃郁豚骨、麻辣與味噌湯頭，搭配雙叉燒與溏心蛋，水準極佳。`,
+        category: `dining_bistro`, categoryLabel: `鍋物・早午餐・餐廳`,
+        tags: [`value`], tagLabels: [`平價高品質拉麵`, `雙叉燒溏心蛋`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      // Zone 4
+      {
+        id: 16, zoneId: `z4`, name: `泰山李記胡椒餅`, address: `泰林路二段216號`,
+        dishTitle: `現烤爆汁蔥香胡椒餅`,
+        description: `網路票選第三名！開業20年以上老店，現烤外皮酥香，內餡赤肉爆汁伴隨濃郁蔥香。`,
+        category: `sweet_pastry`, categoryLabel: `甜品冰品・點心`,
+        tags: [`top3`, `legacy20`], tagLabels: [`網路票選第 3 名`, `開業20年以上老店`],
+        awardBadge: `票選 NO.3`, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 17, zoneId: `z4`, name: `四川林牛肉排骨`, address: `泰林路二段295號`,
+        dishTitle: `現炸排骨微辣牛肉麵・滷味`,
+        description: `特色牛肉排骨麵，現炸排骨浸泡微辣牛肉湯依然有嚼勁，各式滷味入味香濃。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [], tagLabels: [`特色牛肉排骨麵`, `入味滷味`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 18, zoneId: `z4`, name: `公園粉條甜品專賣`, address: `泰林路二段37-3號`,
+        dishTitle: `現做限量手工古早味粉條冰`,
+        description: `舒適冷氣內用門市，主打當天現做限量的傳統手工古早味粉條冰與豆花。`,
+        category: `sweet_pastry`, categoryLabel: `甜品冰品・點心`,
+        tags: [], tagLabels: [`當天現做限量`, `冷氣內用門市`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `當天現做限量供應`
+      },
+      {
+        id: 19, zoneId: `z4`, name: `真好麥中華料理`, address: `美寧街78號`,
+        dishTitle: `炭燒銅鍋酸菜白肉鍋・東北蔥油餅`,
+        description: `泰山合菜聚餐首選！招牌炭燒銅鍋酸菜白肉鍋、乾烙東北蔥油餅與北方麵食，附停車場。`,
+        category: `dining_bistro`, categoryLabel: `鍋物・早午餐・餐廳`,
+        tags: [], tagLabels: [`合菜聚餐首選`, `附設停車場`],
+        awardBadge: `聚餐首選`, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日（附停車場）`
+      },
+      {
+        id: 20, zoneId: `z4`, name: `王老將`, address: `福泰街23號(福泰市場內)`,
+        dishTitle: `古早味彈牙肉羹`,
+        description: `福泰市場傳統肉羹老店，肉羹彈牙鮮美順口，在地人從小吃到大的古早味早餐。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`legacy20`], tagLabels: [`福泰市場老店`, `在地古早味早餐`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      // Zone 5
+      {
+        id: 21, zoneId: `z5`, name: `筒仔米糕滷肉飯貢丸湯`, address: `明志路二段385號(頂泰山巖對面)`,
+        dishTitle: `軟Q筒仔米糕・苦瓜排骨湯`,
+        description: `週休四日靠緣分！頂泰山巖牌樓對面隱藏美食，米糕軟Q肉燥香濃，配苦瓜排骨湯絕配。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`queue`], tagLabels: [`僅週三六日營業`, `頂泰山巖牌樓對面`],
+        awardBadge: `週休四日`, closedDays: [`mon`, `tue`, `thu`, `fri`], openDaysOnly: [`wed`, `sat`, `sun`],
+        scheduleText: `每週僅營業三、六、日（週休四日）`
+      },
+      {
+        id: 22, zoneId: `z5`, name: `起點美食`, address: `明志科大旁`,
+        dishTitle: `香酥厚雞排咖哩飯`,
+        description: `學生極力推薦！咖哩飯內用免費加飯加醬，現點現炸香酥厚雞排咖哩飯份量十足。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`value`], tagLabels: [`明志科大旁`, `內用免費加飯加醬`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 23, zoneId: `z5`, name: `良燕食堂`, address: `明志路三段196巷21弄12號`,
+        dishTitle: `招牌三醬麵・40元香麻滷肉雙醬飯`,
+        description: `巷弄高CP值美食，人氣必點招牌三醬麵、四川香辣麵與40元香麻滷肉雙醬飯。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`value`], tagLabels: [`巷弄高CP值`, `40元雙醬飯`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 24, zoneId: `z5`, name: `彩京苑海陸自助百匯`, address: `新北大道七段36號(麗京棧酒店)`,
+        dishTitle: `生魚片・螃蟹・海陸飯店百匯`,
+        description: `鄰近捷運泰山貴和站，提供各式生魚片、螃蟹、熱炒與精緻甜點的飯店吃到飽。`,
+        category: `dining_bistro`, categoryLabel: `鍋物・早午餐・餐廳`,
+        tags: [], tagLabels: [`捷運泰山貴和站旁`, `飯店海陸吃到飽`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      },
+      {
+        id: 25, zoneId: `z5`, name: `聖堂北港羊肉`, address: `新北大道七段26號`,
+        dishTitle: `薑味中藥羊肉湯・25元麻油麵線`,
+        description: `薑味中藥湯頭甘甜無羊騷味，羊肉有咬勁，搭配25元濃郁麻油麵線十分過癮。`,
+        category: `snack_noodle`, categoryLabel: `傳統小吃・麵飯`,
+        tags: [`value`], tagLabels: [`無羊騷味中藥湯頭`, `25元麻油麵線`],
+        awardBadge: null, closedDays: [], openDaysOnly: null,
+        scheduleText: `來源未列特定公休日`
+      }
+    ];
+
+    const PRESET_ROUTES = {
+      fullday: [21, 1, 7, 6, 8, 19, 9, 11],
+      market_mingzhi: [1, 2, 7, 6, 8],
+      shibajia_old: [13, 18, 16, 12]
+    };
+
+    const DAY_LABELS = {
+      any: `不限日期`,
+      mon: `週一`, tue: `週二`, wed: `週三`, thu: `週四`,
+      fri: `週五`, sat: `週六`, sun: `週日`
+    };
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT
+    // =========================================================================
+    let appState = {
+      activeZone: `all`,
+      category: `all`,
+      tag: `all`,
+      day: `any`,
+      search: ``,
+      viewMode: `grid`,
+      sortField: `id`,
+      sortAsc: true,
+      inspectedShopId: null,
+      itineraryIds: [],
+      visitedIds: []
+    };
+
+    // =========================================================================
+    // 3. BESPOKE SVG DISH ILLUSTRATIONS (25 unique studio-inked culinary visuals)
+    // =========================================================================
+    // 店面示意圖（插畫，非實景）與實景查詢連結
+    const FRONT_STYLE = { 1:'stall',2:'stall',3:'stall',4:'stall',5:'stall',6:'cart',8:'cart',9:'cart',11:'cart',24:'tower' };
+    const FRONT_SIGN = { 5:'台越美食・河粉', 13:'幸福這裡', 21:'筒仔米糕・滷肉飯', 24:'彩京苑百匯' };
+
+    function renderStorefront(shop) {
+      const type = FRONT_STYLE[shop.id] || 'house';
+      const sign = FRONT_SIGN[shop.id] || shop.name;
+      const size = Math.min(18, Math.floor(168 / sign.length));
+      const accent = ['var(--tertiary)', 'var(--secondary)', 'var(--data-4)', 'var(--data-5)'][shop.id % 4];
+      const line = 'stroke="var(--on-surface)" stroke-width="2"';
+      const box = (x, y, w, h, fill) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" ${line}/>`;
+      const awning = y => Array.from({ length: 8 }, (_, i) =>
+        `<path d="M${32 + i * 22} ${y} h22 v12 q-11 10 -22 0 Z" fill="${i % 2 ? 'var(--background)' : accent}" stroke="var(--on-surface)" stroke-width="1.5"/>`).join('');
+      const board = y => box(36, y, 168, 30, 'var(--surface-container-low)') +
+        `<text x="120" y="${y + 15}" text-anchor="middle" dominant-baseline="central" font-size="${size}" font-weight="700" fill="var(--on-surface)" style="font-family: var(--font-headline)">${sign}</text>`;
+      let art = '';
+      if (type === 'stall') {
+        art = box(40, 38, 6, 96, 'var(--data-4)') + box(194, 38, 6, 96, 'var(--data-4)') + board(12) + awning(42) +
+          box(34, 98, 172, 36, 'var(--surface-container-high)') +
+          [62, 98, 142, 178].map(x => `<path d="M${x - 13} 86 h26 l-4 12 h-18 Z" fill="var(--ochre-tint)" ${line}/>`).join('');
+      } else if (type === 'cart') {
+        art = board(14) + box(62, 44, 4, 52, 'var(--on-surface)') + box(174, 44, 4, 52, 'var(--on-surface)') + awning(44) +
+          box(50, 92, 140, 32, accent) + box(62, 100, 116, 14, 'var(--background)') +
+          [72, 168].map(x => `<circle cx="${x}" cy="128" r="10" fill="var(--surface-container-high)" ${line}/>`).join('');
+      } else if (type === 'tower') {
+        art = box(48, 8, 144, 126, 'var(--surface-container)') +
+          [16, 32].map(y => [60, 86, 112, 138, 164].map(x => box(x, y, 16, 10, 'var(--ochre-tint)')).join('')).join('') +
+          board(50) + awning(80) + box(94, 100, 52, 34, 'var(--background)') + box(119, 100, 2, 34, 'var(--on-surface)');
+      } else {
+        art = box(32, 10, 176, 124, 'var(--surface-container)') + board(18) + awning(52) +
+          box(46, 78, 92, 42, 'var(--ochre-tint)') + box(91, 78, 2, 42, 'var(--on-surface)') +
+          box(152, 74, 42, 60, 'var(--background)') + `<circle cx="160" cy="106" r="2.5" fill="var(--on-surface)"/>`;
+      }
+      return `<svg viewBox="0 0 240 150" role="img" aria-label="${shop.name} 店面示意圖">${art}<line x1="16" y1="139" x2="224" y2="139" ${line}/></svg>`;
+    }
+
+    function storefrontUrl(shop) {
+      const place = shop.address.startsWith('公有市場') ? '全興路212號 泰山公有市場' : shop.address.replace(/\(.*?\)/g, '');
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${shop.name} 新北市泰山區${place}`)}`;
+    }
+
+    function storefrontLink(shop) {
+      return `<a class="btn btn-secondary btn-sm" href="${storefrontUrl(shop)}" target="_blank" rel="noopener">查看實景店面 ↗</a>`;
+    }
+
+    function renderDishVisual(shopId) {
+      let art = ``;
+      switch (shopId) {
+        case 1: // 阿姿豆花
+          art = `
+            <path d="M55 72 Q120 132 185 72 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="72" rx="65" ry="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M68 72 Q120 84 172 72 Q162 56 120 56 Q78 56 68 72 Z" fill="var(--ochre-tint)"/>
+            <circle cx="96" cy="68" r="5" fill="var(--tertiary)"/><circle cx="108" cy="73" r="5" fill="var(--tertiary)"/>
+            <circle cx="122" cy="66" r="5" fill="var(--data-4)"/><circle cx="136" cy="72" r="5" fill="var(--on-surface)"/>
+            <circle cx="147" cy="67" r="4.5" fill="var(--tertiary)"/><circle cx="114" cy="78" r="4" fill="var(--on-surface)"/>
+            <path d="M150 64 L182 34" stroke="var(--secondary)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M95 40 Q90 30 96 22 M122 36 Q117 26 123 18" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round"/>
+          `;
+          break;
+        case 2: // 闆娘の油飯
+          art = `
+            <rect x="64" y="64" width="112" height="58" rx="2" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="64" y1="84" x2="176" y2="84" stroke="var(--data-4)" stroke-width="3"/>
+            <line x1="64" y1="104" x2="176" y2="104" stroke="var(--data-4)" stroke-width="3"/>
+            <path d="M66 64 Q120 34 174 64 Z" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="102" cy="54" rx="10" ry="5" fill="var(--on-surface)" transform="rotate(-15 102 54)"/>
+            <ellipse cx="136" cy="52" rx="10" ry="5" fill="var(--on-surface)" transform="rotate(18 136 52)"/>
+            <circle cx="120" cy="48" r="3" fill="var(--tertiary)"/>
+            <path d="M100 32 Q96 22 102 14 M134 30 Q130 20 136 12" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5" stroke-linecap="round"/>
+          `;
+          break;
+        case 3: // 冠芳牛羊肉拉麵
+          art = `
+            <path d="M48 68 Q120 138 192 68 Z" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="68" rx="72" ry="18" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M72 68 Q95 58 118 68 T165 68" fill="none" stroke="var(--data-4)" stroke-width="2.5"/>
+            <path d="M76 74 Q100 64 124 74 T162 74" fill="none" stroke="var(--data-4)" stroke-width="2.5"/>
+            <rect x="86" y="54" width="24" height="14" rx="2" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="116" y="52" width="26" height="15" rx="2" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <ellipse cx="152" cy="62" rx="11" ry="6" fill="var(--secondary)"/>
+            <line x1="158" y1="50" x2="206" y2="26" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="164" y1="56" x2="208" y2="36" stroke="var(--on-surface)" stroke-width="2"/>
+          `;
+          break;
+        case 4: // 三媽清粥小菜
+          art = `
+            <path d="M44 74 Q84 122 124 74 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="84" cy="74" rx="40" ry="11" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="76" cy="74" r="3" fill="var(--data-4)"/><circle cx="92" cy="73" r="3" fill="var(--secondary)"/>
+            <circle cx="164" cy="54" r="20" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <ellipse cx="164" cy="54" rx="11" ry="8" fill="var(--data-4)"/>
+            <circle cx="150" cy="96" r="18" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M140 96 Q150 86 160 96" fill="none" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="188" cy="94" r="17" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="180" y="88" width="16" height="10" fill="var(--tertiary)"/>
+          `;
+          break;
+        case 5: // 台越美食 / 越南河粉
+          art = `
+            <path d="M48 68 Q120 135 192 68 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="68" rx="72" ry="18" fill="var(--secondary-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M68 68 C85 58, 105 78, 125 66 C145 56, 155 76, 172 68" fill="none" stroke="var(--background)" stroke-width="4"/>
+            <path d="M68 68 C85 58, 105 78, 125 66 C145 56, 155 76, 172 68" fill="none" stroke="var(--on-surface-variant)" stroke-width="1"/>
+            <ellipse cx="96" cy="62" rx="14" ry="7" fill="var(--tertiary)" opacity="0.85"/>
+            <path d="M138 56 Q152 48 160 62 Z" fill="var(--secondary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M120 55 Q128 44 134 56 Q126 62 120 55 Z" fill="var(--secondary)"/>
+          `;
+          break;
+        case 6: // 石頭玉米
+          art = `
+            <g transform="rotate(-18 102 80)">
+              <rect x="64" y="54" width="76" height="32" rx="14" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M76 54 V86 M90 54 V86 M104 54 V86 M118 54 V86 M130 54 V86" stroke="var(--tertiary)" stroke-width="1.5" opacity="0.7"/>
+              <path d="M64 70 H140" stroke="var(--on-surface)" stroke-width="1.2" stroke-dasharray="4 4"/>
+              <line x1="140" y1="70" x2="176" y2="70" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <g transform="rotate(10 132 102)">
+              <rect x="74" y="84" width="72" height="28" rx="12" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2"/>
+              <path d="M88 84 V112 M102 84 V112 M116 84 V112 M130 84 V112" stroke="var(--data-4)" stroke-width="1.5"/>
+              <line x1="146" y1="98" x2="180" y2="98" stroke="var(--on-surface)" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <circle cx="62" cy="124" r="4" fill="var(--tertiary)"/><circle cx="80" cy="128" r="3" fill="var(--on-surface)"/>
+            <path d="M98 36 Q94 26 100 18 M126 32 Q122 22 128 14" fill="none" stroke="var(--on-surface-variant)" stroke-width="1.5"/>
+          `;
+          break;
+        case 7: // 全興蚵仔大腸麵線
+          art = `
+            <path d="M50 70 Q120 136 190 70 Z" fill="var(--tertiary-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="70" rx="70" ry="18" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M70 70 Q95 62 120 72 T168 70" fill="none" stroke="var(--data-4)" stroke-width="2"/>
+            <ellipse cx="92" cy="64" rx="9" ry="6" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="118" cy="60" r="7" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="118" cy="60" r="2.5" fill="var(--background)"/>
+            <rect x="134" y="58" width="18" height="11" rx="4" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M114 48 Q120 38 126 48 Q120 52 114 48 Z" fill="var(--secondary)"/>
+          `;
+          break;
+        case 8: // 泰山紅豆餅
+          art = `
+            <ellipse cx="86" cy="86" rx="34" ry="22" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="86" cy="76" rx="34" ry="14" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="152" cy="78" rx="34" ry="22" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M126 76 Q152 94 178 76 Q168 62 152 62 Q136 62 126 76 Z" fill="var(--tertiary)"/>
+            <circle cx="146" cy="72" r="2.5" fill="var(--background)"/><circle cx="158" cy="74" r="2.5" fill="var(--background)"/>
+            <rect x="170" y="102" width="44" height="22" rx="2" fill="var(--background)" stroke="var(--tertiary)" stroke-width="1.5"/>
+            <text x="192" y="117" text-anchor="middle" font-family="var(--font-label)" font-size="11" font-weight="600" fill="var(--tertiary)">$15</text>
+          `;
+          break;
+        case 9: // 屋哇炸蛋蔥油餅
+          art = `
+            <path d="M56 96 Q120 42 184 96 Q120 122 56 96 Z" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="118" cy="78" rx="26" ry="12" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="120" cy="77" r="8" fill="var(--tertiary)"/>
+            <path d="M84 88 Q102 74 120 88" fill="none" stroke="var(--secondary)" stroke-width="4"/>
+            <ellipse cx="148" cy="84" rx="10" ry="6" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.5" transform="rotate(-20 148 84)"/>
+            <circle cx="96" cy="96" r="2" fill="var(--secondary)"/><circle cx="136" cy="98" r="2" fill="var(--secondary)"/>
+          `;
+          break;
+        case 10: // 烏魯木其創意甜品
+          art = `
+            <path d="M68 88 L82 124 H158 L172 88 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M70 88 Q120 26 170 88 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="94" y="66" width="12" height="12" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <rect x="112" y="56" width="12" height="12" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <rect x="130" y="68" width="12" height="12" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <path d="M102 82 Q120 74 138 82" fill="none" stroke="var(--secondary)" stroke-width="5" stroke-linecap="round"/>
+          `;
+          break;
+        case 11: // 欲罷不能鹹水雞
+          art = `
+            <ellipse cx="120" cy="86" rx="76" ry="34" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="86" rx="62" ry="24" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <ellipse cx="102" cy="82" rx="18" ry="9" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <ellipse cx="122" cy="76" rx="18" ry="9" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <line x1="136" y1="88" x2="164" y2="78" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>
+            <line x1="140" y1="95" x2="168" y2="85" stroke="var(--secondary)" stroke-width="4" stroke-linecap="round"/>
+            <rect x="76" y="88" width="16" height="12" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.2"/>
+          `;
+          break;
+        case 12: // ㄚ肚石頭火鍋
+          art = `
+            <rect x="58" y="64" width="124" height="52" rx="8" fill="var(--on-surface)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="64" rx="62" ry="16" fill="var(--tertiary-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="94" cy="62" r="9" fill="var(--secondary)"/><circle cx="116" cy="58" r="10" fill="var(--tertiary)"/>
+            <rect x="132" y="54" width="18" height="12" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <path d="M48 76 H58 M182 76 H192" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+            <circle cx="196" cy="108" r="12" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M188 108 L196 130 L204 108 Z" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.2"/>
+          `;
+          break;
+        case 13: // 幸福這裡 Happiness Here
+          art = `
+            <rect x="46" y="44" width="148" height="78" rx="4" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M62 66 Q80 60 98 66 Q116 72 134 66" fill="none" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M62 80 Q80 74 98 80 Q116 86 134 80" fill="none" stroke="var(--tertiary)" stroke-width="6" stroke-linecap="round"/>
+            <rect x="64" y="94" width="52" height="13" rx="6" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="158" cy="76" r="18" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="158" cy="76" r="7" fill="var(--data-4)"/>
+            <circle cx="152" cy="104" r="9" fill="var(--secondary)"/>
+          `;
+          break;
+        case 14: // 生活小事餐酒館
+          art = `
+            <ellipse cx="120" cy="84" rx="74" ry="34" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="84" rx="48" ry="20" fill="var(--ochre-tint)" stroke="var(--outline-variant)" stroke-width="1.5"/>
+            <circle cx="102" cy="80" r="8" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M126 76 C138 66, 150 82, 138 92" fill="none" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="118" cy="90" r="3" fill="var(--secondary)"/>
+            <path d="M188 32 V56 M180 32 Q188 46 196 32" fill="none" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <line x1="182" y1="56" x2="194" y2="56" stroke="var(--on-surface)" stroke-width="1.5"/>
+          `;
+          break;
+        case 15: // 麵屋十八甲
+          art = `
+            <path d="M52 68 Q120 134 188 68 Z" fill="var(--on-surface)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="68" rx="68" ry="17" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="94" cy="64" r="12" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="114" cy="60" r="12" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <ellipse cx="144" cy="68" rx="11" ry="8" fill="var(--background)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <circle cx="144" cy="68" r="4.5" fill="var(--tertiary)"/>
+            <rect x="136" y="38" width="22" height="18" fill="var(--on-surface)"/>
+          `;
+          break;
+        case 16: // 泰山李記胡椒餅
+          art = `
+            <ellipse cx="120" cy="84" rx="54" ry="34" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M84 82 Q120 96 156 82" fill="none" stroke="var(--tertiary)" stroke-width="8" stroke-linecap="round"/>
+            <path d="M92 82 Q120 90 148 82" fill="none" stroke="var(--secondary)" stroke-width="3" stroke-dasharray="4 4"/>
+            <circle cx="102" cy="62" r="2" fill="var(--background)"/><circle cx="118" cy="58" r="2" fill="var(--background)"/>
+            <circle cx="134" cy="62" r="2" fill="var(--background)"/><circle cx="110" cy="68" r="2" fill="var(--background)"/>
+            <circle cx="128" cy="68" r="2" fill="var(--background)"/>
+          `;
+          break;
+        case 17: // 四川林牛肉排骨
+          art = `
+            <path d="M50 70 Q120 134 190 70 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="70" rx="70" ry="17" fill="var(--tertiary-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="82" y="50" width="54" height="26" rx="4" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2" transform="rotate(-8 109 63)"/>
+            <line x1="94" y1="54" x2="104" y2="74" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <line x1="110" y1="52" x2="120" y2="72" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <circle cx="154" cy="66" r="7" fill="var(--secondary)"/>
+          `;
+          break;
+        case 18: // 公園粉條甜品專賣
+          art = `
+            <path d="M64 66 L76 118 H164 L176 66 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="66" rx="56" ry="12" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M84 82 C96 74, 108 92, 120 82 C132 72, 144 90, 156 82" fill="none" stroke="var(--data-4)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M88 94 C100 86, 112 104, 124 94 C136 84, 146 100, 154 94" fill="none" stroke="var(--on-surface-variant)" stroke-width="3" stroke-linecap="round"/>
+            <polygon points="104,54 120,40 136,54" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          `;
+          break;
+        case 19: // 真好麥中華料理
+          art = `
+            <rect x="108" y="34" width="24" height="44" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="86" rx="54" ry="22" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="78" rx="54" ry="14" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="108" y="64" width="24" height="16" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M84 78 Q94 70 104 78 M136 78 Q146 70 156 78" fill="none" stroke="var(--secondary)" stroke-width="3"/>
+            <polygon points="178,108 214,108 196,82" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          `;
+          break;
+        case 20: // 王老將
+          art = `
+            <path d="M56 72 Q120 132 184 72 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="72" rx="64" ry="16" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="98" cy="68" rx="12" ry="7" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <ellipse cx="122" cy="74" rx="13" ry="8" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <ellipse cx="144" cy="68" rx="11" ry="7" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M110 56 Q120 50 130 56" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+          `;
+          break;
+        case 21: // 筒仔米糕滷肉飯貢丸湯
+          art = `
+            <polygon points="62,102 72,58 112,58 122,102" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M70 58 Q92 48 114 58 Z" fill="var(--tertiary)"/>
+            <ellipse cx="92" cy="106" rx="44" ry="12" fill="none" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M138 78 Q168 118 198 78 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="168" cy="78" rx="30" ry="9" fill="var(--secondary-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <circle cx="168" cy="77" r="6" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.2"/>
+          `;
+          break;
+        case 22: // 起點美食
+          art = `
+            <ellipse cx="120" cy="84" rx="76" ry="34" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M56 84 Q88 54 118 84 Q88 106 56 84 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M114 84 Q148 56 184 84 Q148 108 114 84 Z" fill="var(--data-4)"/>
+            <rect x="92" y="64" width="60" height="24" rx="4" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="2" transform="rotate(-6 122 76)"/>
+            <line x1="106" y1="64" x2="106" y2="88" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <line x1="122" y1="64" x2="122" y2="88" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <line x1="138" y1="64" x2="138" y2="88" stroke="var(--on-surface)" stroke-width="1.5"/>
+          `;
+          break;
+        case 23: // 良燕食堂
+          art = `
+            <path d="M46 72 Q96 124 146 72 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="96" cy="72" rx="50" ry="14" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="2"/>
+            <path d="M68 72 Q96 60 124 72" fill="none" stroke="var(--data-4)" stroke-width="4"/>
+            <path d="M74 75 Q96 66 118 75" fill="none" stroke="var(--tertiary)" stroke-width="2.5"/>
+            <path d="M148 82 Q176 116 204 82 Z" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="176" cy="82" rx="28" ry="9" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="1.5"/>
+          `;
+          break;
+        case 24: // 彩京苑海陸自助百匯
+          art = `
+            <ellipse cx="120" cy="96" rx="74" ry="22" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="120" cy="70" rx="52" ry="15" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+            <line x1="120" y1="70" x2="120" y2="96" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="106" cy="66" rx="14" ry="8" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="128" y="60" width="18" height="10" fill="var(--tertiary-tint)" stroke="var(--tertiary)" stroke-width="1.2"/>
+            <rect x="82" y="88" width="22" height="14" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="1.2"/>
+            <circle cx="148" cy="94" r="8" fill="var(--data-4)"/>
+          `;
+          break;
+        case 25: // 聖堂北港羊肉
+        default:
+          art = `
+            <path d="M52 72 Q104 126 156 72 Z" fill="var(--on-surface)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="104" cy="72" rx="52" ry="14" fill="var(--data-4)" stroke="var(--on-surface)" stroke-width="2"/>
+            <rect x="84" y="62" width="20" height="12" rx="3" fill="var(--tertiary)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <rect x="108" y="64" width="18" height="11" rx="3" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M150 86 Q178 118 206 86 Z" fill="var(--surface-container-low)" stroke="var(--on-surface)" stroke-width="2"/>
+            <ellipse cx="178" cy="86" rx="28" ry="9" fill="var(--ochre-tint)" stroke="var(--on-surface)" stroke-width="1.5"/>
+            <path d="M162 86 Q178 80 194 86" fill="none" stroke="var(--data-4)" stroke-width="2"/>
+          `;
+          break;
+      }
+
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 150" aria-hidden="true">
+          <rect x="4" y="4" width="232" height="142" rx="2" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1"/>
+          <line x1="20" y1="126" x2="220" y2="126" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4"/>
+          ${art}
+        </svg>
+      `;
+    }
+
+    // =========================================================================
+    // 4. SCHEDULE & HELPER LOGIC
+    // =========================================================================
+    function getShopDayStatus(shop, selectedDay) {
+      if (!selectedDay || selectedDay === `any`) {
+        if (shop.openDaysOnly) {
+          return { type: `warn`, text: shop.scheduleText };
+        }
+        if (shop.closedDays.length > 0) {
+          return { type: `warn`, text: shop.scheduleText };
+        }
+        return null;
+      }
+
+      if (shop.openDaysOnly) {
+        if (shop.openDaysOnly.includes(selectedDay)) {
+          return { type: `open`, text: `${DAY_LABELS[selectedDay]}為營業日` };
+        }
+        return { type: `warn`, text: `${DAY_LABELS[selectedDay]}公休（僅週三六日營業）` };
+      }
+
+      if (shop.closedDays.includes(selectedDay)) {
+        return { type: `warn`, text: `${DAY_LABELS[selectedDay]}公休注意` };
+      }
+      return { type: `open`, text: `${DAY_LABELS[selectedDay]}未列公休` };
+    }
+
+    function getFilteredShops() {
+      const q = appState.search.trim().toLowerCase();
+      let list = SHOPS.filter(shop => {
+        if (appState.activeZone !== `all` && shop.zoneId !== appState.activeZone) return false;
+        if (appState.category !== `all` && shop.category !== appState.category) return false;
+        if (appState.tag !== `all` && !shop.tags.includes(appState.tag)) return false;
+        if (q) {
+          const z = ZONES.find(item => item.id === shop.zoneId);
+          const haystack = `${shop.name} ${shop.address} ${shop.dishTitle} ${shop.description} ${z ? z.shortName : ``}`.toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        let valA = a[appState.sortField];
+        let valB = b[appState.sortField];
+        if (typeof valA === `string`) {
+          const cmp = valA.localeCompare(valB, `zh-Hant-TW`);
+          return appState.sortAsc ? cmp : -cmp;
+        }
+        return appState.sortAsc ? valA - valB : valB - valA;
+      });
+
+      return list;
+    }
+
+    // =========================================================================
+    // 5. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      renderKPI();
+      renderSchematicActiveState();
+      renderZoneSpotlight();
+      renderZoneTabs();
+      renderShopInspector();
+      renderDirectoryOutput();
+      renderItineraryPanel();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderKPI() {
+      const countEl = document.getElementById(`kpi-itinerary-count`);
+      const noteEl = document.getElementById(`kpi-itinerary-note`);
+      const len = appState.itineraryIds.length;
+      if (countEl) countEl.textContent = `${len} 家`;
+      if (noteEl) {
+        if (len === 0) {
+          noteEl.textContent = `尚未加入店家，點選下方按鈕收藏`;
+        } else {
+          const visited = appState.visitedIds.filter(id => appState.itineraryIds.includes(id)).length;
+          noteEl.textContent = `已品嚐打卡 ${visited} / ${len} 家`;
+        }
+      }
+    }
+
+    function renderSchematicActiveState() {
+      ZONES.forEach(z => {
+        const node = document.getElementById(`map-node-${z.id}`);
+        if (!node) return;
+        if (appState.activeZone === z.id) {
+          node.classList.add(`is-active`);
+        } else {
+          node.classList.remove(`is-active`);
+        }
+      });
+    }
+
+    function renderZoneSpotlight() {
+      const panel = document.getElementById(`zone-spotlight-panel`);
+      if (!panel) return;
+
+      if (appState.activeZone === `all`) {
+        panel.innerHTML = `
+          <div>
+            <div class="spotlight-meta">
+              <span class="mono-tag is-award">GEOGRAPHIC OVERVIEW</span>
+              <span class="mono-tag">全區 25 家總覽</span>
+            </div>
+            <h3 class="section-title" style="margin-top: var(--space-sm);">以全興路泰山公有市場為核心</h3>
+            <p class="section-note" style="margin-top: var(--space-sm);">
+              泰山公有市場位於全興路 212 號 1 樓，向外輻射明志路一段商圈、西側十八甲重劃區、北側泰林路與美寧／福泰街，以及南側明志路二三段與新北大道。
+            </p>
+          </div>
+          <div>
+            <p class="washi-label" style="margin: 0 0 var(--space-xs);">TOP 3 · 指南網路票選前三強</p>
+            <ul class="spotlight-list">
+              ${[6, 1, 16].map((id, idx) => {
+                const s = SHOPS.find(item => item.id === id);
+                if (!s) return ``;
+                return `
+                  <li>
+                    <button type="button" class="spotlight-list-btn" onclick="inspectShop(${s.id}, true)">
+                      <span>
+                        <span class="spotlight-shop-name">第 ${idx + 1} 名・${s.name}</span>
+                        <br><span class="spotlight-shop-addr">${s.address}</span>
+                      </span>
+                      <span class="mono-tag is-award">鑑賞圖鑑</span>
+                    </button>
+                  </li>
+                `;
+              }).join(``)}
+            </ul>
+          </div>
+        `;
+        return;
+      }
+
+      const zone = ZONES.find(z => z.id === appState.activeZone);
+      if (!zone) return;
+      const zoneShops = SHOPS.filter(s => s.zoneId === zone.id);
+
+      panel.innerHTML = `
+        <div>
+          <div class="spotlight-meta">
+            <span class="mono-tag is-award">${zone.code}</span>
+            <span class="mono-tag">${zone.direction}</span>
+          </div>
+          <h3 class="section-title" style="margin-top: var(--space-sm);">${zone.fullName}</h3>
+          <p class="section-note" style="margin-top: var(--space-xs);">${zone.summary}</p>
+        </div>
+        <div>
+          <p class="washi-label" style="margin: 0 0 var(--space-xs);">本區精選 5 家（點選快速鑑賞）</p>
+          <ul class="spotlight-list">
+            ${zoneShops.map(s => `
+              <li>
+                <button type="button" class="spotlight-list-btn" onclick="inspectShop(${s.id}, true)">
+                  <span>
+                    <span class="spotlight-shop-name">${s.name}</span>
+                    <br><span class="spotlight-shop-addr">${s.address}</span>
+                  </span>
+                  <span class="mono-tag">${s.awardBadge ? s.awardBadge : s.dishTitle.split(`・`)[0]}</span>
+                </button>
+              </li>
+            `).join(``)}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderZoneTabs() {
+      const container = document.getElementById(`zone-tabs`);
+      if (!container) return;
+
+      const tabs = [
+        { id: `all`, label: `全部區域`, count: SHOPS.length },
+        ...ZONES.map(z => ({
+          id: z.id,
+          label: z.shortName,
+          count: SHOPS.filter(s => s.zoneId === z.id).length
+        }))
+      ];
+
+      container.innerHTML = tabs.map(t => `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${appState.activeZone === t.id ? `true` : `false`}"
+          class="zone-tab ${appState.activeZone === t.id ? `is-active` : ``}"
+          onclick="selectZone('${t.id}')"
+        >
+          <span>${t.label}</span>
+          <span class="zone-tab-count">(${t.count})</span>
+        </button>
+      `).join(``);
+    }
+
+    function renderShopInspector() {
+      const box = document.getElementById(`shop-inspector`);
+      if (!box) return;
+      if (!appState.inspectedShopId) {
+        box.hidden = true;
+        box.innerHTML = ``;
+        return;
+      }
+
+      const shop = SHOPS.find(s => s.id === appState.inspectedShopId);
+      if (!shop) {
+        box.hidden = true;
+        return;
+      }
+
+      const zone = ZONES.find(z => z.id === shop.zoneId);
+      const inItinerary = appState.itineraryIds.includes(shop.id);
+      const dayStatus = getShopDayStatus(shop, appState.day);
+      const nearby = SHOPS.filter(s => s.zoneId === shop.zoneId && s.id !== shop.id);
+
+      box.hidden = false;
+      box.innerHTML = `
+        <div class="inspector-visual">
+          <div class="front-slot" data-front="${shop.id}">
+            ${renderStorefront(shop)}
+            <span class="front-note">店面示意圖</span>
+          </div>
+          ${storefrontLink(shop)}
+          ${renderDishVisual(shop.id)}
+        </div>
+        <div class="inspector-body">
+          <div class="inspector-top">
+            <div>
+              <div class="spotlight-meta" style="margin-bottom: var(--space-xs);">
+                <span class="mono-tag">NO. ${String(shop.id).padStart(2, `0`)}</span>
+                <span class="mono-tag">${zone ? zone.shortName : ``}</span>
+                ${shop.awardBadge ? `<span class="mono-tag is-award">${shop.awardBadge}</span>` : ``}
+                ${dayStatus ? `<span class="mono-tag ${dayStatus.type === `warn` ? `is-warn` : `is-open`}">${dayStatus.text}</span>` : ``}
+              </div>
+              <h3 class="section-title">${shop.name}</h3>
+              <p class="shop-address" style="margin-top: var(--space-xs);">
+                <i data-lucide="map-pin" width="15" height="15"></i>
+                ${shop.address} · 招牌：${shop.dishTitle}
+              </p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="closeInspector()" aria-label="關閉店家詳細介紹">
+              收合詳情
+            </button>
+          </div>
+          <p class="shop-desc">${shop.description}</p>
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm); align-items: center;">
+            <button type="button" class="btn ${inItinerary ? `btn-cinnabar` : `btn-primary`} btn-sm" onclick="toggleItinerary(${shop.id})">
+              <i data-lucide="${inItinerary ? `check` : `plus`}" width="15" height="15"></i>
+              ${inItinerary ? `已納入我的行程（點擊移除）` : `加入我的泰山行程`}
+            </button>
+            <span class="mono-tag">${shop.categoryLabel}</span>
+            <span class="mono-tag">${shop.scheduleText}</span>
+          </div>
+          <div class="inspector-nearby">
+            <span class="washi-label" style="margin-right: var(--space-xs);">同區順遊：</span>
+            ${nearby.map(n => `
+              <button type="button" class="btn btn-secondary btn-sm" onclick="inspectShop(${n.id}, false)">${n.name}</button>
+            `).join(``)}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDirectoryOutput() {
+      const output = document.getElementById(`directory-output`);
+      const countText = document.getElementById(`results-count-text`);
+      if (!output) return;
+
+      const filtered = getFilteredShops();
+      if (countText) {
+        countText.innerHTML = `目前顯示 <strong>${filtered.length}</strong> / ${SHOPS.length} 家店家`;
+      }
+
+      const btnGrid = document.getElementById(`view-btn-grid`);
+      const btnTable = document.getElementById(`view-btn-table`);
+      if (btnGrid) btnGrid.classList.toggle(`is-selected`, appState.viewMode === `grid`);
+      if (btnTable) btnTable.classList.toggle(`is-selected`, appState.viewMode === `table`);
+
+      if (filtered.length === 0) {
+        output.innerHTML = `
+          <div class="empty-state">
+            <h3 class="section-title">找不到符合條件的店家</h3>
+            <p class="section-note">目前的區域、料理類型或關鍵字組合沒有對應結果。請嘗試放寬篩選條件或重設搜尋。</p>
+            <button type="button" class="btn btn-primary btn-sm" onclick="resetFilters()">重設全部篩選條件</button>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.viewMode === `table`) {
+        output.innerHTML = renderTableView(filtered);
+        return;
+      }
+
+      output.innerHTML = `
+        <div class="card-grid">
+          ${filtered.map(shop => renderShopCard(shop)).join(``)}
+        </div>
+      `;
+    }
+
+    function renderShopCard(shop) {
+      const zone = ZONES.find(z => z.id === shop.zoneId);
+      const inItinerary = appState.itineraryIds.includes(shop.id);
+      const isInspected = appState.inspectedShopId === shop.id;
+      const dayStatus = getShopDayStatus(shop, appState.day);
+
+      return `
+        <article class="shop-card ${isInspected ? `is-inspected` : ``}">
+          <div>
+            <div class="shop-visual-frame" onclick="inspectShop(${shop.id}, true)" title="點擊展開店家鑑賞與同區順遊">
+              <span class="shop-num-badge">NO. ${String(shop.id).padStart(2, `0`)}</span>
+              ${shop.awardBadge ? `<span class="shop-award-badge">${shop.awardBadge}</span>` : ``}
+              <div class="front-slot" data-front="${shop.id}">
+                ${renderStorefront(shop)}
+                <span class="front-note">店面示意圖</span>
+              </div>
+            </div>
+            <div class="shop-card-content">
+              <div class="shop-zone-kicker">
+                <span>${zone ? zone.code : ``} · ${zone ? zone.shortName : ``}</span>
+                <span>${shop.categoryLabel}</span>
+              </div>
+              <h3 class="shop-title">${shop.name}</h3>
+              <p class="shop-address">
+                <i data-lucide="map-pin" width="14" height="14"></i>
+                <span>${shop.address}</span>
+              </p>
+              <p class="shop-desc">${shop.description}</p>
+              <div class="shop-tags">
+                ${shop.tagLabels.map(lbl => `<span class="mono-tag">${lbl}</span>`).join(``)}
+                ${dayStatus ? `<span class="mono-tag ${dayStatus.type === `warn` ? `is-warn` : `is-open`}">${dayStatus.text}</span>` : ``}
+              </div>
+            </div>
+          </div>
+          <div class="shop-card-footer">
+            ${storefrontLink(shop)}
+            <button type="button" class="btn btn-secondary btn-sm" onclick="inspectShop(${shop.id}, true)">
+              <i data-lucide="eye" width="14" height="14"></i>
+              詳細與順遊
+            </button>
+            <button type="button" class="btn ${inItinerary ? `btn-cinnabar` : `btn-primary`} btn-sm" onclick="toggleItinerary(${shop.id})">
+              <i data-lucide="${inItinerary ? `check` : `plus`}" width="14" height="14"></i>
+              ${inItinerary ? `已加入行程` : `加入行程`}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderTableView(list) {
+      const sortArrow = field => {
+        if (appState.sortField !== field) return `↕`;
+        return appState.sortAsc ? `↑` : `↓`;
+      };
+
+      return `
+        <div class="table-wrap">
+          <table class="kiln-table">
+            <thead>
+              <tr>
+                <th><button type="button" class="sort-btn" onclick="sortBy('id')">編號 ${sortArrow(`id`)}</button></th>
+                <th><button type="button" class="sort-btn" onclick="sortBy('name')">店家名稱 ${sortArrow(`name`)}</button></th>
+                <th><button type="button" class="sort-btn" onclick="sortBy('zoneId')">所屬區域 ${sortArrow(`zoneId`)}</button></th>
+                <th>地址 / 位置</th>
+                <th>招牌特色與推薦說明</th>
+                <th>公休 / 營業提醒</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map(shop => {
+                const zone = ZONES.find(z => z.id === shop.zoneId);
+                const inItinerary = appState.itineraryIds.includes(shop.id);
+                const dayStatus = getShopDayStatus(shop, appState.day);
+                return `
+                  <tr>
+                    <td><span class="mono-tag">NO.${String(shop.id).padStart(2, `0`)}</span></td>
+                    <td>
+                      <strong>${shop.name}</strong>
+                      ${shop.awardBadge ? `<br><span class="mono-tag is-award" style="margin-top: var(--space-xs);">${shop.awardBadge}</span>` : ``}
+                    </td>
+                    <td>${zone ? zone.shortName : ``}</td>
+                    <td>${shop.address}<br>${storefrontLink(shop)}</td>
+                    <td>${shop.description}</td>
+                    <td>
+                      ${dayStatus
+                        ? `<span class="mono-tag ${dayStatus.type === `warn` ? `is-warn` : `is-open`}">${dayStatus.text}</span>`
+                        : `<span>${shop.scheduleText}</span>`
+                      }
+                    </td>
+                    <td>
+                      <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+                        <button type="button" class="btn btn-secondary btn-sm" onclick="inspectShop(${shop.id}, true)">圖鑑</button>
+                        <button type="button" class="btn ${inItinerary ? `btn-cinnabar` : `btn-primary`} btn-sm" onclick="toggleItinerary(${shop.id})">
+                          ${inItinerary ? `已加入` : `＋行程`}
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                `;
+              }).join(``)}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderItineraryPanel() {
+      const container = document.getElementById(`itinerary-container`);
+      if (!container) return;
+
+      const exportBtn = document.getElementById(`btn-export-itinerary`);
+      const clearBtn = document.getElementById(`btn-clear-itinerary`);
+
+      if (appState.itineraryIds.length === 0) {
+        if (exportBtn) exportBtn.disabled = true;
+        if (clearBtn) clearBtn.disabled = true;
+        container.innerHTML = `
+          <div class="empty-state" style="background-color: var(--background);">
+            <strong>目前行程清單為空</strong>
+            <p class="section-note" style="margin: 0;">您可點擊上方任一推薦路線一鍵載入，或於 25 家美食圖鑑中點選「加入行程」自行組裝動線。</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (exportBtn) exportBtn.disabled = false;
+      if (clearBtn) clearBtn.disabled = false;
+
+      container.innerHTML = `
+        <ol class="itinerary-list">
+          ${appState.itineraryIds.map((shopId, index) => {
+            const shop = SHOPS.find(s => s.id === shopId);
+            if (!shop) return ``;
+            const zone = ZONES.find(z => z.id === shop.zoneId);
+            const visited = appState.visitedIds.includes(shop.id);
+            const dayStatus = getShopDayStatus(shop, appState.day);
+
+            return `
+              <li class="itinerary-item ${visited ? `is-visited` : ``}">
+                <button
+                  type="button"
+                  class="btn btn-sm ${visited ? `btn-primary` : `btn-secondary`}"
+                  onclick="toggleVisited(${shop.id})"
+                  aria-label="標記 ${shop.name} 為${visited ? `未品嚐` : `已品嚐`}"
+                >
+                  <i data-lucide="${visited ? `check-square` : `square`}" width="14" height="14"></i>
+                  ${visited ? `已打卡` : `第 ${index + 1} 站`}
+                </button>
+                <div>
+                  <div class="itinerary-name">
+                    <strong>${shop.name}</strong>
+                    <span class="spotlight-shop-addr">（${zone ? zone.shortName : ``} · ${shop.address}）</span>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-top: var(--space-xs);">
+                    <span class="spotlight-shop-addr">${shop.dishTitle}</span>
+                    ${dayStatus && dayStatus.type === `warn` ? `<span class="mono-tag is-warn">${dayStatus.text}</span>` : ``}
+                  </div>
+                </div>
+                <div class="itinerary-actions">
+                  <button type="button" class="icon-btn" onclick="moveItinerary(${index}, -1)" ${index === 0 ? `disabled` : ``} aria-label="上移順序" title="上移">
+                    <i data-lucide="arrow-up" width="14" height="14"></i>
+                  </button>
+                  <button type="button" class="icon-btn" onclick="moveItinerary(${index}, 1)" ${index === appState.itineraryIds.length - 1 ? `disabled` : ``} aria-label="下移順序" title="下移">
+                    <i data-lucide="arrow-down" width="14" height="14"></i>
+                  </button>
+                  <button type="button" class="icon-btn" onclick="toggleItinerary(${shop.id})" aria-label="從行程移除 ${shop.name}" title="移除">
+                    <i data-lucide="x" width="14" height="14"></i>
+                  </button>
+                </div>
+              </li>
+            `;
+          }).join(``)}
+        </ol>
+      `;
+    }
+
+    // =========================================================================
+    // 6. INTERACTIVE HANDLERS (Hoisted function declarations)
+    // =========================================================================
+    function handleMapNodeKey(ev, zoneId) {
+      if (ev.key === `Enter` || ev.key === ` `) {
+        ev.preventDefault();
+        selectZone(zoneId);
+      }
+    }
+
+    function selectZone(zoneId) {
+      appState.activeZone = zoneId;
+      renderAll();
+    }
+
+    function applyFilters() {
+      const catEl = document.getElementById(`filter-category`);
+      const tagEl = document.getElementById(`filter-tag`);
+      const dayEl = document.getElementById(`filter-day`);
+      const searchEl = document.getElementById(`filter-search`);
+
+      if (catEl) appState.category = catEl.value;
+      if (tagEl) appState.tag = tagEl.value;
+      if (dayEl) appState.day = dayEl.value;
+      if (searchEl) appState.search = searchEl.value;
+
+      renderAll();
+    }
+
+    function resetFilters() {
+      appState.activeZone = `all`;
+      appState.category = `all`;
+      appState.tag = `all`;
+      appState.day = `any`;
+      appState.search = ``;
+
+      const catEl = document.getElementById(`filter-category`);
+      const tagEl = document.getElementById(`filter-tag`);
+      const dayEl = document.getElementById(`filter-day`);
+      const searchEl = document.getElementById(`filter-search`);
+
+      if (catEl) catEl.value = `all`;
+      if (tagEl) tagEl.value = `all`;
+      if (dayEl) dayEl.value = `any`;
+      if (searchEl) searchEl.value = ``;
+
+      renderAll();
+    }
+
+    function setViewMode(mode) {
+      appState.viewMode = mode;
+      renderAll();
+    }
+
+    function sortBy(field) {
+      if (appState.sortField === field) {
+        appState.sortAsc = !appState.sortAsc;
+      } else {
+        appState.sortField = field;
+        appState.sortAsc = true;
+      }
+      renderAll();
+    }
+
+    function inspectShop(shopId, shouldScroll) {
+      appState.inspectedShopId = shopId;
+      renderAll();
+      if (shouldScroll) {
+        const box = document.getElementById(`shop-inspector`);
+        if (box) {
+          box.scrollIntoView({ behavior: `smooth`, block: `nearest` });
+        }
+      }
+    }
+
+    function closeInspector() {
+      appState.inspectedShopId = null;
+      renderAll();
+    }
+
+    async function toggleItinerary(shopId) {
+      const idx = appState.itineraryIds.indexOf(shopId);
+      if (idx >= 0) {
+        appState.itineraryIds.splice(idx, 1);
+        setPlannerFeedback(`已將店家從行程移除`);
+      } else {
+        appState.itineraryIds.push(shopId);
+        setPlannerFeedback(`已將店家加入行程`);
+      }
+      renderAll();
+      await persistAppState();
+    }
+
+    async function toggleVisited(shopId) {
+      const idx = appState.visitedIds.indexOf(shopId);
+      if (idx >= 0) {
+        appState.visitedIds.splice(idx, 1);
+      } else {
+        appState.visitedIds.push(shopId);
+      }
+      renderAll();
+      await persistAppState();
+    }
+
+    async function moveItinerary(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= appState.itineraryIds.length) return;
+      const arr = appState.itineraryIds;
+      const temp = arr[index];
+      arr[index] = arr[target];
+      arr[target] = temp;
+      renderAll();
+      await persistAppState();
+    }
+
+    async function loadPresetRoute(key) {
+      const route = PRESET_ROUTES[key];
+      if (!route) return;
+      appState.itineraryIds = route.slice();
+      setPlannerFeedback(`已載入推薦路線（共 ${route.length} 家）`);
+      renderAll();
+      await persistAppState();
+    }
+
+    async function clearItinerary(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再次點擊確認清空`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清空行程`;
+      appState.itineraryIds = [];
+      appState.visitedIds = [];
+      setPlannerFeedback(`已清空個人行程清單`);
+      renderAll();
+      await persistAppState();
+    }
+
+    function exportItinerary() {
+      if (appState.itineraryIds.length === 0) return;
+      const lines = [
+        `泰山美食指南｜個人順遊行程清單`,
+        `核心地標：泰山公有市場（全興路 212 號 1 樓）`,
+        `造訪星期設定：${DAY_LABELS[appState.day] || `不限日期`}`,
+        `----------------------------------------`
+      ];
+
+      appState.itineraryIds.forEach((id, idx) => {
+        const shop = SHOPS.find(s => s.id === id);
+        if (!shop) return;
+        const zone = ZONES.find(z => z.id === shop.zoneId);
+        const visited = appState.visitedIds.includes(shop.id) ? `[已品嚐]` : `[待品嚐]`;
+        lines.push(`${idx + 1}. ${visited} ${shop.name}｜${zone ? zone.shortName : ``}`);
+        lines.push(`   位置：${shop.address}`);
+        lines.push(`   招牌：${shop.dishTitle}`);
+        lines.push(`   備註：${shop.scheduleText}`);
+        lines.push(``);
+      });
+
+      lines.push(`交通接駁提醒：機場捷運泰山站 1 號出口租借 YouBike 騎行約 5 分鐘可抵明志路商圈。`);
+      lines.push(`公休日提醒：公有市場每週一休；全興麵線週日一休；筒仔米糕僅週三、六、日營業。`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `taishan-food-itinerary.txt`
+        });
+        setPlannerFeedback(`已匯出 taishan-food-itinerary.txt`);
+      } else {
+        setPlannerFeedback(`目前預覽環境未啟用下載匯出介面`);
+      }
+    }
+
+    function setPlannerFeedback(msg) {
+      const el = document.getElementById(`planner-feedback`);
+      if (el) el.textContent = msg;
+    }
+
+    // =========================================================================
+    // 7. STATE PERSISTENCE (Gemini Notebook Shim API)
+    // =========================================================================
+    async function persistAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          itineraryIds: appState.itineraryIds,
+          visitedIds: appState.visitedIds,
+          day: appState.day
+        });
+      } catch (err) {
+        // Silently ignore persistence errors in offline preview
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (Array.isArray(saved.itineraryIds)) {
+              appState.itineraryIds = saved.itineraryIds.filter(id => SHOPS.some(s => s.id === id));
+            }
+            if (Array.isArray(saved.visitedIds)) {
+              appState.visitedIds = saved.visitedIds.filter(id => SHOPS.some(s => s.id === id));
+            }
+            if (typeof saved.day === `string` && DAY_LABELS[saved.day]) {
+              appState.day = saved.day;
+              const dayEl = document.getElementById(`filter-day`);
+              if (dayEl) dayEl.value = saved.day;
+            }
+          }
+        } catch (err) {
+          // Proceed with empty initial state
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+  <script>
+    // =====================================================================
+    // Google 店面照片設定：把您的 API 金鑰貼在下面引號內
+    // =====================================================================
+    const GOOGLE_MAPS_API_KEY = '';
+    // 想換某家店的照片：填「店家編號: 第幾張」，0 為第一張，例如 { 6: 2 }
+    const PHOTO_CHOICE = {};
+
+    (() => {
+      if (!GOOGLE_MAPS_API_KEY) return; // 未填金鑰時維持示意圖
+
+      const cache = new Map();
+      let Place;
+      const ready = new Promise((resolve, reject) => {
+        window.onGoogleReady = resolve;
+        const tag = document.createElement('script');
+        tag.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(GOOGLE_MAPS_API_KEY)}&loading=async&language=zh-TW&region=TW&callback=onGoogleReady`;
+        tag.onerror = reject;
+        document.head.appendChild(tag);
+      }).then(async () => ({ Place } = await google.maps.importLibrary('places')));
+
+      // 店名至少要有兩個連續字相符，避免放到別家店的照片
+      const clean = t => t.toLowerCase().replace(/[\s\/・()（）]|泰山|美食/g, '');
+      const sameShop = (a, b) => {
+        const x = clean(a), y = clean(b);
+        return [...x].some((_, i) => i < x.length - 1 && y.includes(x.slice(i, i + 2)));
+      };
+
+      async function findPhoto(shop) {
+        await ready;
+        const address = shop.address.startsWith('公有市場') ? '全興路212號' : shop.address.replace(/\(.*?\)/g, '');
+        const { places } = await Place.searchByText({
+          textQuery: `${shop.name} 新北市泰山區${address}`,
+          fields: ['displayName', 'photos', 'googleMapsURI'],
+          maxResultCount: 1, language: 'zh-TW', region: 'tw'
+        });
+        const place = places && places[0];
+        if (!place || !sameShop(shop.name, place.displayName) || !place.photos?.length) return null;
+        const photo = place.photos[PHOTO_CHOICE[shop.id] || 0] || place.photos[0];
+        return { url: photo.getURI({ maxWidth: 640 }), authors: photo.authorAttributions || [], name: place.displayName, link: place.googleMapsURI };
+      }
+
+      const link = (href, text) => {
+        const a = document.createElement(href ? 'a' : 'span');
+        if (href) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; }
+        a.textContent = text;
+        return a;
+      };
+
+      async function fill(slot) {
+        const shop = SHOPS.find(s => s.id === Number(slot.dataset.front));
+        if (!cache.has(shop.id)) cache.set(shop.id, findPhoto(shop));
+        try {
+          const data = await cache.get(shop.id);
+          if (!data) { slot.querySelector('.front-note').textContent = '店面示意圖（Google 查無相符照片）'; return; }
+          const img = new Image();
+          img.alt = `${shop.name} Google 地圖照片`;
+          img.src = data.url;
+          const credit = document.createElement('span');
+          credit.className = 'front-credit';
+          credit.append(link(data.link, `Google Maps：${data.name}`));
+          data.authors.forEach(a => credit.append('｜攝影：', link(a.uri, a.displayName)));
+          slot.replaceChildren(img, credit);
+        } catch (err) {
+          console.warn(shop.name, err);
+          slot.querySelector('.front-note').textContent = '店面示意圖（Google 照片載入失敗）';
+        }
+      }
+
+      // 捲動到哪家才載入哪家，節省 API 用量
+      const seen = new IntersectionObserver(entries => entries.forEach(e => {
+        if (e.isIntersecting) { seen.unobserve(e.target); fill(e.target); }
+      }), { rootMargin: '200px' });
+      const scan = () => document.querySelectorAll('.front-slot:not([data-watched])').forEach(el => {
+        el.dataset.watched = '1';
+        seen.observe(el);
+      });
+      new MutationObserver(scan).observe(document.body, { childList: true, subtree: true });
+      scan();
+    })();
+  </script>
+</body>
+</html>
